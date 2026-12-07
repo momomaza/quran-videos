@@ -1,0 +1,242 @@
+[
+ {
+  "id": "G001",
+  "label": "Welcome (Opening)"
+ },
+ {
+  "id": "G002",
+  "label": "Let me explain"
+ },
+ {
+  "id": "G003",
+  "label": "Important Point"
+ },
+ {
+  "id": "G004",
+  "label": "Thumbs Up"
+ },
+ {
+  "id": "G005",
+  "label": "I agree"
+ },
+ {
+  "id": "G006",
+  "label": "Good Point"
+ },
+ {
+  "id": "G007",
+  "label": "Hmm... Let me think"
+ },
+ {
+  "id": "G008",
+  "label": "I'm not sure"
+ },
+ {
+  "id": "G009",
+  "label": "Maybe"
+ },
+ {
+  "id": "G010",
+  "label": "Stop / Wait"
+ },
+ {
+  "id": "G011",
+  "label": "You!"
+ },
+ {
+  "id": "G012",
+  "label": "Look here"
+ },
+ {
+  "id": "G013",
+  "label": "As you can see"
+ },
+ {
+  "id": "G014",
+  "label": "This much"
+ },
+ {
+  "id": "G015",
+  "label": "In this way"
+ },
+ {
+  "id": "G016",
+  "label": "OK / Perfect"
+ },
+ {
+  "id": "G017",
+  "label": "Thank you"
+ },
+ {
+  "id": "G018",
+  "label": "Please"
+ },
+ {
+  "id": "G019",
+  "label": "Sorry"
+ },
+ {
+  "id": "G020",
+  "label": "Great!"
+ },
+ {
+  "id": "G021",
+  "label": "Fantastic!"
+ },
+ {
+  "id": "G022",
+  "label": "Look at this"
+ },
+ {
+  "id": "G023",
+  "label": "Let me show you"
+ },
+ {
+  "id": "G024",
+  "label": "Check this out"
+ },
+ {
+  "id": "G025",
+  "label": "On the phone"
+ },
+ {
+  "id": "G026",
+  "label": "In my opinion"
+ },
+ {
+  "id": "G027",
+  "label": "To be honest"
+ },
+ {
+  "id": "G028",
+  "label": "Here's an idea"
+ },
+ {
+  "id": "G029",
+  "label": "Goodbye"
+ },
+ {
+  "id": "G030",
+  "label": "I'll be back"
+ },
+ {
+  "id": "G031",
+  "label": "Let's get started"
+ },
+ {
+  "id": "G032",
+  "label": "Here's the plan"
+ },
+ {
+  "id": "G033",
+  "label": "Take a breath"
+ },
+ {
+  "id": "G034",
+  "label": "Calm down"
+ },
+ {
+  "id": "G035",
+  "label": "Don't worry"
+ },
+ {
+  "id": "G036",
+  "label": "I care"
+ },
+ {
+  "id": "G037",
+  "label": "Self-hug"
+ },
+ {
+  "id": "G038",
+  "label": "It's okay"
+ },
+ {
+  "id": "G039",
+  "label": "Why?"
+ },
+ {
+  "id": "G040",
+  "label": "Remember"
+ },
+ {
+  "id": "G041",
+  "label": "Relax"
+ },
+ {
+  "id": "G042",
+  "label": "Let's discuss"
+ },
+ {
+  "id": "G043",
+  "label": "Make a note"
+ },
+ {
+  "id": "G044",
+  "label": "To summarise"
+ },
+ {
+  "id": "G045",
+  "label": "In conclusion"
+ },
+ {
+  "id": "G046",
+  "label": "What do you think?"
+ },
+ {
+  "id": "G047",
+  "label": "In other words"
+ },
+ {
+  "id": "G048",
+  "label": "On the other hand"
+ },
+ {
+  "id": "G049",
+  "label": "In short"
+ },
+ {
+  "id": "G050",
+  "label": "That's all for today"
+ },
+ {
+  "id": "G051",
+  "label": "I didn't hear"
+ },
+ {
+  "id": "G052",
+  "label": "Excuse me"
+ },
+ {
+  "id": "G053",
+  "label": "Please check below"
+ },
+ {
+  "id": "G054",
+  "label": "Key Points"
+ },
+ {
+  "id": "G055",
+  "label": "Time's up"
+ },
+ {
+  "id": "G056",
+  "label": "Let's look closer"
+ },
+ {
+  "id": "G057",
+  "label": "Not good"
+ },
+ {
+  "id": "G058",
+  "label": "Oh no!"
+ },
+ {
+  "id": "G059",
+  "label": "That's frustrating!"
+ },
+ {
+  "id": "G060",
+  "label": "We did it!"
+ }
+]
