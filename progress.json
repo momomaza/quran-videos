@@ -1,5 +1,5 @@
 {
- "next": "12:13",
+ "next": "12:14",
  "history": [
   {
    "verse": "12:11",
@@ -10,6 +10,10 @@
    "verse": "12:12",
    "scheduled_for": "2026-12-07",
    "note": "made by hand; runs of 4-7 Dec stopped at the website permission prompt"
+  },
+  {
+   "verse": "12:13",
+   "scheduled_for": "2026-12-08"
   }
  ]
 }
