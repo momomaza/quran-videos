@@ -1,6 +1,15 @@
 {
- "next": "12:12",
+ "next": "12:13",
  "history": [
-  {"verse": "12:11", "scheduled_for": "2026-12-03", "note": "re-scheduled after the Metricool monthly limit blocked it on 2026-11-21"}
+  {
+   "verse": "12:11",
+   "scheduled_for": "2026-12-03",
+   "note": "re-scheduled after the Metricool monthly limit blocked it on 2026-11-21"
+  },
+  {
+   "verse": "12:12",
+   "scheduled_for": "2026-12-07",
+   "note": "made by hand; runs of 4-7 Dec stopped at the website permission prompt"
+  }
  ]
 }
