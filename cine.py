@@ -57,7 +57,7 @@ def overlay(ov, W, H, meta):
     s = W / 1920 if not v else 1080 / 1920 * 1.55  # type scale
     cx = W / 2
     if t == "hook":
-        f = F("Poppins-Bold.ttf", int(104 * s)); lines = []
+        f = F("Poppins-Bold.ttf", int(104 * s * (1.4 if v else 1))); lines = []
         for part in ov["text"].split("\n"): lines += wrap(part, f, W * 0.86)
         lh = f.size * 1.18; y0 = (H * (0.42 if not v else 0.40)) - lh * (len(lines) - 1) / 2
         for i, l in enumerate(lines): shadow_text(im, (cx, y0 + i * lh), l, f, CREAM if i else GOLD_L, blur=18, stroke=2)
@@ -160,6 +160,27 @@ def chunks(text, t0, t1, maxw):
 
 
 # ------------------------------------------------------------------ prep (TTS + overlays)
+def load_audio(p, SR=24000):
+    raw = subprocess.run(["ffmpeg", "-loglevel", "error", "-i", p, "-f", "f32le", "-ac", "1", "-ar", str(SR), "-"], capture_output=True, check=True).stdout
+    return np.frombuffer(raw, np.float32)
+
+
+def write_wav(p, a, SR=24000):
+    import wave
+    with wave.open(p, "wb") as w:
+        w.setnchannels(1); w.setsampwidth(2); w.setframerate(SR); w.writeframes((np.clip(a, -1, 1) * 32767).astype("<i2").tobytes())
+
+
+def ext_lines(lines, out_wav, adir):
+    """Narration recorded elsewhere (e.g. ElevenLabs via Higgsfield): adir/line_00.mp3, line_01.mp3 ..."""
+    SR = 24000; out = [np.zeros(int(0.3 * SR), np.float32)]; t = 0.3; T = []
+    for i, (text, pause) in enumerate(lines):
+        p = next(os.path.join(adir, f"line_{i:02d}{e}") for e in (".wav", ".mp3", ".m4a") if os.path.exists(os.path.join(adir, f"line_{i:02d}{e}")))
+        a = load_audio(p, SR); idx = np.where(np.abs(a) > 0.01)[0]; a = a[max(0, idx[0] - 240):idx[-1] + 600]
+        T.append(dict(start=t, end=t + len(a) / SR)); out += [a, np.zeros(int(pause * SR), np.float32)]; t += len(a) / SR + pause
+    write_wav(out_wav, np.concatenate(out), SR); return T, t
+
+
 def tts_lines(lines, out_wav, voice="bm_george", speed=0.95):
     sys.path.insert(0, HERE); import soundfile as sf
     from kokoro_onnx import Kokoro
@@ -198,7 +219,9 @@ def prep(kind, key=None):
     if os.path.exists(cache) and json.load(open(cache))["key"] == key_ and os.path.exists(os.path.join(bd, "voice.wav")):
         c = json.load(open(cache)); T, total = c["T"], c["total"]
     else:
-        T, total = tts_lines(flat, os.path.join(bd, "voice.wav")); json.dump(dict(key=key_, T=T, total=total), open(cache, "w"))
+        adir = os.environ.get("AUDIO_DIR")
+        T, total = ext_lines(flat, os.path.join(bd, "voice.wav"), adir) if adir else tts_lines(flat, os.path.join(bd, "voice.wav"))
+        json.dump(dict(key=key_, T=T, total=total), open(cache, "w"))
     plan = dict(W=W, H=H, vertical=vertical, total=total + 0.2, scenes=[], caps=[])
     k = 0; capn = 0
     for si, s in enumerate(scenes):
@@ -238,6 +261,12 @@ class BG:
         return self.cache[key]
 
     def frame(self, key, move, u):
+        fd = os.path.join(self.dir, key + "_frames")
+        if os.path.isdir(fd):
+            if key not in self.cache: self.cache[key] = sorted(os.listdir(fd))
+            fs = self.cache[key]; f = fs[min(len(fs) - 1, int(max(0, u) * (len(fs) - 1)))]
+            im = Image.open(os.path.join(fd, f)).convert("RGB")
+            return im if im.size == (self.W, self.H) else im.resize((self.W, self.H), Image.BICUBIC)
         im = self.get(key); iw, ih = im.size; W, H = self.W, self.H; e = ease(u)
         base = max(W / iw, H / ih) * 1.0  # scale at which output just covers
         z0, z1 = {"in": (1.0, 1.13), "out": (1.13, 1.0)}.get(move, (1.10, 1.10))
