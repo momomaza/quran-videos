@@ -38,6 +38,22 @@
   {
    "verse": "12:19",
    "scheduled_for": "2026-12-14"
+  },
+  {
+   "episode": "12:19-22",
+   "title": "Sold for a Few Coins (Story of Yusuf, Part 2)",
+   "made": "2026-12-14"
+  },
+  {
+   "short": "12:20",
+   "short_scheduled_for": "2026-12-15"
+  },
+  {
+   "short": "12:21",
+   "short_scheduled_for": "2026-12-16"
   }
- ]
+ ],
+ "next_short": "12:22",
+ "next_episode": "12:23",
+ "note": "From 2026-12-14: daily run makes only the Short (next_short). Long episodes are weekly, made live (next_episode). \"next\" is kept for the old pipeline and no longer used."
 }
